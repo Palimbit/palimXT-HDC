@@ -1,0 +1,53 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-11-12",
+  "baseline_revision": "fe22b59719891ae56b01ff64f5174f3fc63d5de9",
+  "original_intake_records_unchanged": true,
+  "changes": {
+    "component.json": {
+      "before_sha256": "c369762803928fa35a445b5646ee8c3d1dc8d4407ddb03cca23bd5688d3a98fc",
+      "after_sha256": "a15fbe1ab4b3be97a67528b5d643177738ababb30a9296cf19d9a1b43bf45d45",
+      "reason": "Reviewed fix, regression, English contract or reproducibility; see docs/release-review.md"
+    },
+    "README.md": {
+      "before_sha256": "cb58797f08889024e7a02423123fd04648b3b5e819d44b7aa2c8d53fa6f0f5a2",
+      "after_sha256": "91da2b45ffd6432099f2ff3e97f4ed5183b4a3f303f9fcd0de7c81a7c3a6ab86",
+      "reason": "Reviewed fix, regression, English contract or reproducibility; see docs/release-review.md"
+    },
+    "docs/interface.md": {
+      "before_sha256": "67c0b9c63e3eeba915cb4964f1150c2302e75806db3add234b991c7a946abfa7",
+      "after_sha256": "39849ca54149e0c8217331f445f15f591f4933ccf4fec6c7bbff7e711eb44fbc",
+      "reason": "Reviewed fix, regression, English contract or reproducibility; see docs/release-review.md"
+    },
+    "docs/release-review.md": {
+      "before_sha256": null,
+      "after_sha256": "9838558856c5d11c1baaa61e72d5bdce7b5b85ac23e30f16a023e268e914e391",
+      "reason": "Reviewed fix, regression, English contract or reproducibility; see docs/release-review.md"
+    },
+    "docs/upstream-provenance.md": {
+      "before_sha256": "249d9021200d36f831554372753f4f84489a0f0be883a6f8b4d838fdfc1c03f8",
+      "after_sha256": "7be031fa5dce35464d3622a5263b481fb8cfbeaee9dbfecadfcc9b3dc54b35ca",
+      "reason": "Reviewed fix, regression, English contract or reproducibility; see docs/release-review.md"
+    },
+    "rtl/xebec_xt.sv": {
+      "before_sha256": "3b288f26d4305bc52e512d902bbd6390f1da729cf656451590aceb11074a3c81",
+      "after_sha256": "1c0f7f79303caf3ea0d775ec767dbb5a6c490e5b261c6a7a2ff821afef401bd1",
+      "reason": "Reviewed fix, regression, English contract or reproducibility; see docs/release-review.md"
+    },
+    "sim/xebec_test.cpp": {
+      "before_sha256": "42f1fe951f2bca873b35a617d1ae6aa098cbb261e5c5059c5466045858537d56",
+      "after_sha256": "8ca413b7c851e2b95f7c9ddb46fb9479ca735d431d02b02020a47bf46b558151",
+      "reason": "Reviewed fix, regression, English contract or reproducibility; see docs/release-review.md"
+    },
+    "tools/check_release.py": {
+      "before_sha256": null,
+      "after_sha256": "cb696e91d0af120a8a74a478a7c3cf0e62a62565bd30fffc0f7da2a5c77dafff",
+      "reason": "Reviewed fix, regression, English contract or reproducibility; see docs/release-review.md"
+    },
+    "evidence/review-20261112/summary.json": {
+      "before_sha256": null,
+      "after_sha256": "0fbeeee8922d4e0e59cee96881bf4692b03a9349ececb347d2e33620bd5dd3f6",
+      "reason": "Reviewed fix, regression, English contract or reproducibility; see docs/release-review.md"
+    }
+  }
+}

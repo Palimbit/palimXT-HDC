@@ -1,0 +1,170 @@
+{
+  "schema": "palimXT-HDC-cleanroom-bench-v1",
+  "date": "2026-12-14",
+  "simulator": "Icarus Verilog 13.0 (-g2012)",
+  "change": "Input fast: the run-time form of TIMING_MODE 0 (no command overhead, seek steps, head settling, rotational latency or sector time); fast=0 leaves the period model unchanged.",
+  "rtl": "rtl/palim_xt_fixed_disk.sv",
+  "rtl_sha256": "83353ccf1483a3346dce4c1fe905bc4dfba427b30e0019618ae91cfe992ed5f9",
+  "bench": "sim/fixed_disk_tb.sv",
+  "bench_sha256": "b67dccfd4414bfbbbe5795f7bd59ea98ee6fc0a277c5c831636fbaaa06b5ae49",
+  "runner": "tools/run_fixed_disk_bench.py",
+  "runner_sha256": "9cb732df2003cfc246eacbd184cb9bbbbb5ae5149c934317f8622619aba9d732",
+  "result": {
+    "variants": {
+      "instant": {
+        "passed": true,
+        "summary": [
+          "PASS checks=601 errors=0 timing=0 cd=0"
+        ],
+        "seconds": 15.4
+      },
+      "period": {
+        "passed": true,
+        "summary": [
+          "clocks seek40 original=138352 fast=208 read17 original=349398 fast=104490",
+          "PASS checks=665 errors=0 timing=1 cd=0"
+        ],
+        "seconds": 76.9
+      },
+      "cd-inverted": {
+        "passed": true,
+        "summary": [
+          "PASS checks=601 errors=0 timing=0 cd=1"
+        ],
+        "seconds": 16.2
+      },
+      "period-fast": {
+        "passed": true,
+        "summary": [
+          "PASS checks=601 errors=0 timing=1 cd=0"
+        ],
+        "seconds": 15.9
+      }
+    },
+    "negatives": {
+      "req-quiet": {
+        "caught": true,
+        "first_failures": [
+          "FAIL REQ quiet time after byte 6 at 1335000",
+          "FAIL REQ clear after DCB of 0Ch at 1905000",
+          "FAIL REQ quiet time after byte 6 at 1925000"
+        ]
+      },
+      "irq-mask": {
+        "caught": true,
+        "first_failures": [
+          "FAIL no IRQ with mask bit 1 clear at 19035000",
+          "FAIL no IRQ with mask bit 1 clear at 21425000",
+          "FAIL no IRQ with mask bit 1 clear at 26075000"
+        ]
+      },
+      "drq-mask": {
+        "caught": true,
+        "first_failures": [
+          "FAIL PIO read buffer, no DRQ with mask 0 at 143015000",
+          "FAIL no DRQ with mask bit 0 clear at 11795795000",
+          "FAIL data ready, REQ set, DRQ bit clear at 11795795000"
+        ]
+      },
+      "head-roll": {
+        "caught": true,
+        "first_failures": [
+          "FAIL read 20 sectors across head and cylinder at 573575000",
+          "FAIL verify with block count 0 covers 256 sectors at 3313635000",
+          "FAIL sense address one track beyond the format at 4553565000"
+        ]
+      },
+      "cylinder-roll": {
+        "caught": true,
+        "first_failures": [
+          "FAIL read 20 sectors across head and cylinder at 1372555000",
+          "FAIL sense address one track beyond the format at 10174725000",
+          "FAIL: watchdog"
+        ]
+      },
+      "stale-response": {
+        "caught": true,
+        "first_failures": [
+          "FAIL after a reset with a request in flight, data stays aligned at 18787755000",
+          "FAIL checks=601 errors=1 timing=0 cd=0"
+        ]
+      },
+      "sense-once": {
+        "caught": true,
+        "first_failures": [
+          "FAIL sense cleared after it was read at 21465000",
+          "FAIL checks=601 errors=1 timing=0 cd=0"
+        ]
+      },
+      "long-check-bytes": {
+        "caught": true,
+        "first_failures": [
+          "FAIL read long: 512 data + 4 check bytes per sector at 1808605000",
+          "FAIL checks=601 errors=1 timing=0 cd=0"
+        ]
+      },
+      "buffer-write-address": {
+        "caught": true,
+        "first_failures": [
+          "FAIL read sector buffer returns the same 512 bytes at 120365000",
+          "FAIL PIO read buffer, no DRQ with mask 0 at 143015000",
+          "FAIL read 20 sectors across head and cylinder at 1372555000"
+        ]
+      },
+      "missing-drive": {
+        "caught": true,
+        "first_failures": [
+          "FAIL no media: test drive ready fails at 11755655000",
+          "FAIL no media: drive not ready at 11758055000",
+          "FAIL no media: recalibrate fails at once at 11760305000"
+        ]
+      },
+      "illegal-address": {
+        "caught": true,
+        "first_failures": [
+          "FAIL: watchdog"
+        ]
+      },
+      "write-protect": {
+        "caught": true,
+        "first_failures": [
+          "FAIL write to a protected image fails before data at 9180305000",
+          "FAIL protected: write fault at 9182705000",
+          "FAIL format on a protected image at 9705905000"
+        ]
+      },
+      "seek-settle": {
+        "caught": true,
+        "first_failures": [
+          "FAIL seek time: steps x rate + settle at 80515955000",
+          "FAIL fast back to 0: seek time again at 88850315000",
+          "FAIL checks=665 errors=2 timing=1 cd=0"
+        ]
+      },
+      "interleave-slot": {
+        "caught": true,
+        "first_failures": [
+          "FAIL 17 sectors at interleave 3 take about 3 revolutions at 360070095000",
+          "FAIL checks=665 errors=1 timing=1 cd=0"
+        ]
+      },
+      "fast-ignored": {
+        "caught": true,
+        "first_failures": [
+          "FAIL fast seek: no step or settle time at 109599495000",
+          "FAIL fast read: no rotational latency or sector time at 127025255000",
+          "FAIL checks=665 errors=2 timing=1 cd=0"
+        ]
+      }
+    },
+    "passed": true
+  },
+  "fit": {
+    "tool": "Quartus II 13.1 (64-bit), EP3C25F324C8, palim_xt_fixed_disk alone with default parameters, ports as virtual pins",
+    "logic_elements_before": 1136,
+    "logic_elements_after": 1145,
+    "registers_before": 370,
+    "registers_after": 370
+  },
+  "physical_hardware_validated": false
+}

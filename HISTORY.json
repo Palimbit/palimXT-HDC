@@ -1,0 +1,24 @@
+{
+  "source_commit": "75e3089bcfac864fc622ab13fc0ef06a6b55fdbd",
+  "note": "Original path history retained as metadata; snapshot extraction, not a fabricated clean-room or full Git-history rewrite.",
+  "files": [
+    {
+      "path": "rtl/expansion/pc1640_xebec.sv",
+      "commits": [
+        "41907a12645d3371a3fc2174c6baac02a0a3463f rtzor <73038556+rtzor@users.noreply.github.com> 2026-10-26T22:57:45+01:00 Integrate independent PC1640 storage and audio expansions for MiSTer"
+      ]
+    },
+    {
+      "path": "verification/expansion/xebec-PROVENANCE.md",
+      "commits": [
+        "41907a12645d3371a3fc2174c6baac02a0a3463f rtzor <73038556+rtzor@users.noreply.github.com> 2026-10-26T22:57:45+01:00 Integrate independent PC1640 storage and audio expansions for MiSTer"
+      ]
+    },
+    {
+      "path": "verification/expansion/xebec-COPYING",
+      "commits": [
+        "41907a12645d3371a3fc2174c6baac02a0a3463f rtzor <73038556+rtzor@users.noreply.github.com> 2026-10-26T22:57:45+01:00 Integrate independent PC1640 storage and audio expansions for MiSTer"
+      ]
+    }
+  ]
+}

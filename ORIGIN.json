@@ -1,0 +1,84 @@
+{
+  "schema": "palimbit-fpga-extraction-v1",
+  "date": "2026-10-27",
+  "source_repository": "independent local pc1640-fpga",
+  "source_commit": "75e3089bcfac864fc622ab13fc0ef06a6b55fdbd",
+  "source_branch": "research/amstrad-pc1640",
+  "owner_authorization": "Extract reusable PEGA1A and HD components into private Palimbit repositories, then consume as pinned submodules.",
+  "reference_test_repository_commit": "243bd0595fef8059de13aa4de94993300702a27d",
+  "reference_test_working_snapshot": true,
+  "files": [
+    {
+      "original_repository": "pc1640-fpga",
+      "original_path": "rtl/expansion/pc1640_xebec.sv",
+      "original_sha256": "e0675fa1fe0090a6a5cfde315bd914098a9002eace5dfc96fad7edfe13708cd1",
+      "path": "rtl/xebec_xt.sv",
+      "extracted_sha256": "044380caa4cace5f3eb63c82115dcf613709a51d251491f8aba50a73558abdcb",
+      "transforms": [
+        "UTF-8 text line endings normalized to LF",
+        {
+          "module pc1640_xebec #": "module xebec_xt #",
+          "verification/expansion/xebec-PROVENANCE.md": "docs/upstream-provenance.md"
+        }
+      ]
+    },
+    {
+      "original_repository": "pc1512-z8086-evaluation",
+      "original_path": "sim/xebec_test.cpp",
+      "original_sha256": "3a901b884116a4c039f5fff396c42b866b3e2455ab36d68ab475973d543db256",
+      "path": "sim/xebec_test.cpp",
+      "extracted_sha256": "ee592bdcc3cf2def4a11f5fdcb41355b223d97ffc4ef04976dc22f76affb9870",
+      "transforms": [
+        "UTF-8 text line endings normalized to LF",
+        {
+          "Vpc1512_xebec": "Vxebec_xt"
+        }
+      ]
+    },
+    {
+      "original_repository": "pc1640-fpga",
+      "original_path": "verification/expansion/xebec-PROVENANCE.md",
+      "original_sha256": "40dfcc4ab83b33a57a6871513cb90170b3cc43c749459bb37d32ab57028909f9",
+      "path": "docs/upstream-provenance.md",
+      "extracted_sha256": "249d9021200d36f831554372753f4f84489a0f0be883a6f8b4d838fdfc1c03f8",
+      "transforms": [
+        "UTF-8 text line endings normalized to LF"
+      ]
+    },
+    {
+      "original_repository": "pc1640-fpga",
+      "original_path": "verification/expansion/xebec-COPYING",
+      "original_sha256": "61b65d8be67f0acb3a370ce0826c073b7c54a5c08b502ed6f7ffec94a300477f",
+      "path": "COPYING",
+      "extracted_sha256": "91df39d1816bfb17a4dda2d3d2c83b1f6f2d38d53e53e41e8f97ad5ac46a0cad",
+      "transforms": [
+        "UTF-8 text line endings normalized to LF"
+      ]
+    }
+  ],
+  "functional_RTL_changes": false,
+  "HDL_top_rename": "pc1640_xebec -> xebec_xt",
+  "physical_hardware_validated": false,
+  "firmware_embedded": false,
+  "extensions": [
+    {
+      "date": "2026-11-11",
+      "source_repository": "pc1512-z8086-evaluation",
+      "source_branch": "research/amstrad-pc1512-z8086-evaluation",
+      "source_working_snapshot": true,
+      "original_RTL_path": "rtl/experimental/pc1512_xebec.sv",
+      "original_RTL_sha256": "1a7a8a98f3cc514e66a92af1b5bf9df407ffd0c4885fb8410a6e6aa1f9140314",
+      "RTL_sha256": "3b288f26d4305bc52e512d902bbd6390f1da729cf656451590aceb11074a3c81",
+      "original_test_path": "sim/xebec_test.cpp",
+      "original_test_sha256": "2797150886126b41e8992a7e4ddc11224d6c4182ee3e8cb82e587b922d3cdaf2",
+      "test_sha256": "42f1fe951f2bca873b35a617d1ae6aa098cbb261e5c5059c5466045858537d56",
+      "scope": "Add the existing PC1512 acoustic seek_event observer. The remaining command, I/O, DMA, IRQ and media logic is identical. Preserve GPL-2.0-or-later and upstream attribution.",
+      "transforms": [
+        "Rename pc1512_xebec module to xebec_xt",
+        "Update provenance comment path",
+        "Rename generated model class in standalone test",
+        "Normalize text to LF"
+      ]
+    }
+  ]
+}

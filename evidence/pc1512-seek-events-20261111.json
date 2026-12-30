@@ -1,0 +1,81 @@
+{
+  "date": "2026-11-11",
+  "physical_hardware_validated": false,
+  "firmware_used": false,
+  "RTL_sha256": "3b288f26d4305bc52e512d902bbd6390f1da729cf656451590aceb11074a3c81",
+  "test_sha256": "42f1fe951f2bca873b35a617d1ae6aa098cbb261e5c5059c5466045858537d56",
+  "tests": {
+    "positive": {
+      "summary_sha256": "7cd8ba8835ea7ee5ea7076cb307d35bc226bd901f828d16bb6cfab5a7510d23a",
+      "passed": true,
+      "suites": [
+        {
+          "suite": "controller",
+          "parameters": {},
+          "negative": null,
+          "passed": true,
+          "observation": {
+            "passed": true,
+            "cases": 173,
+            "checks": 2789958,
+            "geometry_profiles": 2,
+            "backend_latencies": [
+              1,
+              47
+            ]
+          },
+          "source_sha256": {
+            "rtl/xebec_xt.sv": "3b288f26d4305bc52e512d902bbd6390f1da729cf656451590aceb11074a3c81",
+            "sim/xebec_test.cpp": "42f1fe951f2bca873b35a617d1ae6aa098cbb261e5c5059c5466045858537d56",
+            "component.json": "c369762803928fa35a445b5646ee8c3d1dc8d4407ddb03cca23bd5688d3a98fc",
+            "ORIGIN.json": "cfea623c05920a56fe472d6cd83fa568aee8f058f1d15438d8808bb983231970",
+            "tools/run_tests.py": "d74634fb61330d86ef28ac71f482a70610bacba0e9a5fe612cb0873fa6b99e16"
+          },
+          "result_sha256": "c10da4910eee21ccfcf42f23747345ab849b82e12791b4632cc12b719a06457f"
+        }
+      ]
+    },
+    "negative-dma": {
+      "summary_sha256": "5e47ece04f18af7b7d0385aaa7d2bf64838800a7f0e7554c69341e465a758c46",
+      "passed": true,
+      "suites": [
+        {
+          "suite": "controller",
+          "parameters": {},
+          "negative": "DMA-data",
+          "passed": true,
+          "observation": null,
+          "source_sha256": {
+            "rtl/xebec_xt.sv": "3b288f26d4305bc52e512d902bbd6390f1da729cf656451590aceb11074a3c81",
+            "sim/xebec_test.cpp": "42f1fe951f2bca873b35a617d1ae6aa098cbb261e5c5059c5466045858537d56",
+            "component.json": "c369762803928fa35a445b5646ee8c3d1dc8d4407ddb03cca23bd5688d3a98fc",
+            "ORIGIN.json": "cfea623c05920a56fe472d6cd83fa568aee8f058f1d15438d8808bb983231970",
+            "tools/run_tests.py": "d74634fb61330d86ef28ac71f482a70610bacba0e9a5fe612cb0873fa6b99e16"
+          },
+          "result_sha256": "e7c6015e4c5b90b318f43dbf4a4ecef3d1eb7e1a18765381989da678fe538e77"
+        }
+      ]
+    },
+    "negative-irq": {
+      "summary_sha256": "a083033cca296f0f86bfad832c7c8ccc5f630a49cdfc954359ed4972d3dfe5ab",
+      "passed": true,
+      "suites": [
+        {
+          "suite": "controller",
+          "parameters": {},
+          "negative": "IRQ-mask",
+          "passed": true,
+          "observation": null,
+          "source_sha256": {
+            "rtl/xebec_xt.sv": "3b288f26d4305bc52e512d902bbd6390f1da729cf656451590aceb11074a3c81",
+            "sim/xebec_test.cpp": "42f1fe951f2bca873b35a617d1ae6aa098cbb261e5c5059c5466045858537d56",
+            "component.json": "c369762803928fa35a445b5646ee8c3d1dc8d4407ddb03cca23bd5688d3a98fc",
+            "ORIGIN.json": "cfea623c05920a56fe472d6cd83fa568aee8f058f1d15438d8808bb983231970",
+            "tools/run_tests.py": "d74634fb61330d86ef28ac71f482a70610bacba0e9a5fe612cb0873fa6b99e16"
+          },
+          "result_sha256": "b5806d3d2edfad76d7c66e841bf5a09896c10ce2d5cb2ba9b1ec354b65ef1e6f"
+        }
+      ]
+    }
+  }
+}

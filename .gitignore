@@ -1,0 +1,13 @@
+/build/
+/.dide/
+__pycache__/
+*.vcd
+*.fst
+*.rbf
+*.sof
+*.rom
+*.bin
+*.img
+*.ima
+*.vhd
+*.vhdx

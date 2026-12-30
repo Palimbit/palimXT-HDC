@@ -1,0 +1,45 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-12-24",
+  "baseline_revision": "1b5e00c",
+  "applies_after": "verification/drop-legacy-hdc-20261219.json",
+  "original_intake_records_unchanged": true,
+  "summary": "Fix before release 0.1.0: a storage request that times out stays outstanding until its response has been absorbed, so a late response is never taken as the answer to a later request. Bench suites instant, cd-inverted and period-fast 678 checks each, period 742, all pass; 16 of 16 negative controls caught. Simulation only.",
+  "changes": {
+    "README.md": {
+      "before_sha256": "1598d1f3abcb446464610300ee14d20638f244067a0106078d5e57968382bc93",
+      "after_sha256": "2084db6865539c8a470ad0728448072989ba37bb898eebd2fa7e6ebba51f7aba",
+      "reason": "Number of negative controls."
+    },
+    "component.json": {
+      "before_sha256": "8fa6292f369542e49f406b0fe30da35a408ce4c9cfff57d25f398c956adb610f",
+      "after_sha256": "d1322a9d7ab693c8145c18bcebd76afcaa00f5105be4ebe6596527a371688d23",
+      "reason": "Adds the negative control time-out-stale."
+    },
+    "docs/cleanroom-spec.md": {
+      "before_sha256": "00ab3e76a064cbb0c163c886e24dcfd870bf2859b55f291e37772066bf49d412",
+      "after_sha256": "14f4424d3eb2160b73ac475c6191bc66fcf6623b0c290cbcc46b9577653c4f57",
+      "reason": "Section 11.3: the request stays outstanding after a time-out."
+    },
+    "docs/interface.md": {
+      "before_sha256": "9c71cbe2666b19d573a853ac35d278ef061ee5fb90e418168c04abc87a274b72",
+      "after_sha256": "0fb14e57fa8c9b22de10868694f8d5476da82e35283b74e321cb687414e34198",
+      "reason": "Late responses after a time-out, and what reset requires of the back end."
+    },
+    "rtl/palim_xt_fixed_disk.sv": {
+      "before_sha256": "83353ccf1483a3346dce4c1fe905bc4dfba427b30e0019618ae91cfe992ed5f9",
+      "after_sha256": "e67e59715cda82fff74efa7667a23b520600c239bafb690bc4c82b860dfbe732",
+      "reason": "A timed-out request is marked stale instead of forgotten; the time limit starts again for a command that waits behind it."
+    },
+    "sim/fixed_disk_tb.sv": {
+      "before_sha256": "b67dccfd4414bfbbbe5795f7bd59ea98ee6fc0a277c5c831636fbaaa06b5ae49",
+      "after_sha256": "08d51a827be2876c6f82f476d99e53cf7e358240398063d763919ccf92d5ff39",
+      "reason": "Late and lost response cases for reads and writes."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "1fc91e45a3747a01823e33a3a368c0dff34e9d864150f5774b14c423d8d1d225",
+      "after_sha256": "c27f10b2af1eded07d222cc0d968a784c0d270a958ddd1f1af0b66de8f84de8f",
+      "reason": "Adds this manifest."
+    }
+  }
+}

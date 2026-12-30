@@ -1,0 +1,84 @@
+{
+  "schema": "palimbit-component-release-review-v1",
+  "date": "2026-11-12",
+  "component": "palimXEBEC-XT",
+  "baseline_revision": "fe22b59719891ae56b01ff64f5174f3fc63d5de9",
+  "branch": "review/release-readiness-20261112",
+  "tests_passed": true,
+  "tests": [
+    {
+      "id": "review-fixed/summary.json",
+      "passed": true,
+      "result_sha256": "167680f5d9a34ad21dca9f9de9007600bf28aa8f5cf767f7ec47bdfa2dca4210",
+      "observations": [
+        {
+          "suite": "controller",
+          "negative": null,
+          "passed": true,
+          "observation": {
+            "passed": true,
+            "cases": 509,
+            "checks": 8369534,
+            "geometry_profiles": 4,
+            "backend_latencies": [
+              0,
+              1,
+              47
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "negative-DMA-data/summary.json",
+      "passed": true,
+      "result_sha256": "d592566bab3e2304fa2ee0e93c5fd923e1fc4b58c60e98e0d4384d2fdbe9d623",
+      "observations": [
+        {
+          "suite": "controller",
+          "negative": "DMA-data",
+          "passed": true,
+          "observation": null
+        }
+      ]
+    },
+    {
+      "id": "negative-IRQ-mask/summary.json",
+      "passed": true,
+      "result_sha256": "271f1d59fa2bcf60fa668b1bcca60c8969ece58a4856418870351a3526669f91",
+      "observations": [
+        {
+          "suite": "controller",
+          "negative": "IRQ-mask",
+          "passed": true,
+          "observation": null
+        }
+      ]
+    },
+    {
+      "id": "negative-reset-drain/summary.json",
+      "passed": true,
+      "result_sha256": "4354dd5bb9636afe3e2a2f53ad9e691210fb808eb36fa233cc26ff472bbf5d8d",
+      "observations": [
+        {
+          "suite": "controller",
+          "negative": "reset-drain",
+          "passed": true,
+          "observation": null
+        }
+      ]
+    }
+  ],
+  "finding": "Expanded two geometry straps to all four and added backend delay zero. This reproduced DRAIN deadlock when reset and an accepted media response coincide. Corrected that condition and added a negative restoring the old bug. Fixed the inherited broken link to the retained GPL license.",
+  "implementation_fidelity": "IBM/Xebec command-level compatibility, not original Amstrad SASI or physical MFM. ECC-byte/drive-diagnostic placeholders, unsupported FORMAT and fixed delays are explicitly documented.",
+  "validation_confidence": "bounded standalone coverage; see exact results",
+  "real_hardware_evidence": "retained manufacturer/development references, no new captures",
+  "coverage": "509 cases, 8369534 checks, four geometries and backend delays 0/1/47; three compiled negatives detected.",
+  "optimization_assessment": "Keep synchronous buffer inference and exact status/error semantics. Do not alter physical timing claims or fake FORMAT/ECC to shorten a test.",
+  "primary_recommendation": "correct incrementally",
+  "new_full_core_fit": false,
+  "consumer_pins_changed": false,
+  "physical_hardware_tested": false,
+  "published": false,
+  "ARM_flash_SD_changed": false
+}

@@ -1,0 +1,83 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-12-19",
+  "component": "palimXT-HDC",
+  "baseline_revision": "39f9656c8462114280c1ef4e73eef557f927a7ca",
+  "purpose": "Pre-release: remove the 86Box-derived controller palim_xt_hdc and its test; the clean-room palim_xt_fixed_disk becomes the component. No change to palim_xt_fixed_disk or its bench.",
+  "original_intake_records_unchanged": true,
+  "changes": {
+    "NOTICE.md": {
+      "before_sha256": "1f44353c79a3af903dc423d4dc6e49c3ec9179005a5a6b379f503ee5573d19b8",
+      "after_sha256": "a399000eb4be6922fe1098739656ad7177fba65bc80ace2940487695905d016d",
+      "reason": "The 86Box-derived controller and its GPL-2.0-or-later credit are gone; records the removal."
+    },
+    "README.md": {
+      "before_sha256": "22124269108e79b42b818ebdc436b3d7226a3c1fced48303c8518ed121521c48",
+      "after_sha256": "1598d1f3abcb446464610300ee14d20638f244067a0106078d5e57968382bc93",
+      "reason": "One controller, palim_xt_fixed_disk, used by the PC1512 and PC1640 cores; Icarus Verilog testing through run_tests.py; licence and history sections."
+    },
+    "component.json": {
+      "before_sha256": "34174d193410fe8223ec661ea14a4eabb1b1b4ebba8f8fe1ffbb1c8c272eca92",
+      "after_sha256": "8fa6292f369542e49f406b0fe30da35a408ce4c9cfff57d25f398c956adb610f",
+      "reason": "RTL lists, test suites and negative controls are those of palim_xt_fixed_disk; licence GPL-3.0-or-later."
+    },
+    "docs/cleanroom-spec.md": {
+      "before_sha256": "d29574a7a9a790c316b5554d75d86b649e337e357bc0a86dae3a717239bc4dfd",
+      "after_sha256": "00ab3e76a064cbb0c163c886e24dcfd870bf2859b55f291e37772066bf49d412",
+      "reason": "Status lines: the earlier controller is removed and the bench runs through run_tests.py. Clean-room statements unchanged."
+    },
+    "docs/interface.md": {
+      "before_sha256": "fad3ec09e749564583e638c89d8eac136e7a3bd530f9aa531fea456a489f912c",
+      "after_sha256": "9c71cbe2666b19d573a853ac35d278ef061ee5fb90e418168c04abc87a274b72",
+      "reason": "Rewritten for palim_xt_fixed_disk from the specification sections 1, 4 and 11."
+    },
+    "docs/upstream-provenance.md": {
+      "before_sha256": "7be031fa5dce35464d3622a5263b481fb8cfbeaee9dbfecadfcc9b3dc54b35ca",
+      "after_sha256": "732c6300a58937157fdcd82038af8afcb921f220fd4043512cbf6dcad1472f0d",
+      "reason": "Present provenance is the clean-room specification; the earlier 86Box-derived controller and its removal are recorded."
+    },
+    "rtl/all.f": {
+      "before_sha256": "b8f8724f59474d27bb8b7d900c0ed44944cd6702a096203e762b3a34cd7fee1b",
+      "after_sha256": "a679a80b21f6d2eb5d9df134a40d3d6375a289f1a86c853b7d0c6e1957323564",
+      "reason": "Lists rtl/palim_xt_fixed_disk.sv."
+    },
+    "rtl/native.f": {
+      "before_sha256": "b8f8724f59474d27bb8b7d900c0ed44944cd6702a096203e762b3a34cd7fee1b",
+      "after_sha256": "a679a80b21f6d2eb5d9df134a40d3d6375a289f1a86c853b7d0c6e1957323564",
+      "reason": "Lists rtl/palim_xt_fixed_disk.sv."
+    },
+    "tools/check_release.py": {
+      "before_sha256": "53d9cdae3a63f22b4cbec17e032d172dca6eb36c542105161d962e588b85e147",
+      "after_sha256": "95e71764c0436396751dd80fb13c9f07190018fc8ccdf8cc8e5bb080111e7672",
+      "reason": "Accepts reviewed files that a later manifest records as removed."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "1e992c3af9ceff81ba6087e8e8e738f43a7b1538225509c42281b58c8f61dee0",
+      "after_sha256": "1fc91e45a3747a01823e33a3a368c0dff34e9d864150f5774b14c423d8d1d225",
+      "reason": "Follows removals and edits of later manifests, including for historical records."
+    },
+    "tools/run_tests.py": {
+      "before_sha256": "f4841c5041e638bf173dfab148e3bd0b0e3811a9f5cb70d0a7961f25f4939c9c",
+      "after_sha256": "a4d62961280d2373312d591489bdfbeec3acf67f7bc69be0d93e91eb2a4bee4b",
+      "reason": "Runs the Icarus Verilog bench suites and negative controls of palim_xt_fixed_disk from component.json."
+    }
+  },
+  "removed": {
+    "rtl/palim_xt_hdc.sv": {
+      "sha256": "49d212aa9ccde8b40a854feea9a3f308a1ce79cab750ada25187d3d387898061",
+      "reason": "Controller adapted from 86Box (GPL-2.0-or-later); no core compiles it. Removed by owner decision of 2026-12-19."
+    },
+    "sim/xt_hdc_test.cpp": {
+      "sha256": "43bf04c5955cd1f4b64a0f6abc7f52683b83e9eea61f2361ede116088632cb66",
+      "reason": "Verilator test of the removed controller, derived from 86Box (GPL-2.0-or-later)."
+    },
+    "COPYING": {
+      "sha256": "91df39d1816bfb17a4dda2d3d2c83b1f6f2d38d53e53e41e8f97ad5ac46a0cad",
+      "reason": "GPL-2.0 text kept only for the two removed 86Box-derived files."
+    },
+    "tools/run_fixed_disk_bench.py": {
+      "sha256": "9cb732df2003cfc246eacbd184cb9bbbbb5ae5149c934317f8622619aba9d732",
+      "reason": "Merged into tools/run_tests.py; its variants and negative controls moved to component.json unchanged."
+    }
+  }
+}

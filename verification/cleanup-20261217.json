@@ -1,0 +1,46 @@
+{
+  "schema": "palimbit-additive-maintenance-v1",
+  "date": "2026-12-17",
+  "component": "palimXT-HDC",
+  "baseline_revision": "1d7aa0db2925e20cae3809b27ff3934362a8f147",
+  "purpose": "Release cleanup: comments and headers, dead code and documentation. No change to ports, parameters or behaviour.",
+  "original_intake_records_unchanged": true,
+  "changes": {
+    "NOTICE.md": {
+      "before_sha256": "08fe0d697c9793bbae75fa4788e3546254ae025a1492f521c160353b0cb0c1dc",
+      "after_sha256": "1f44353c79a3af903dc423d4dc6e49c3ec9179005a5a6b379f503ee5573d19b8",
+      "reason": "Lists the clean-room controller and bench as the owner's own work; names the cleanup record."
+    },
+    "README.md": {
+      "before_sha256": "6b8ea0fa0e1d78f6b0502f123231fca54aabcd1ec9e3e2522fb3e7343fb06bab",
+      "after_sha256": "22124269108e79b42b818ebdc436b3d7226a3c1fced48303c8518ed121521c48",
+      "reason": "Documents both controllers, the clean-room bench and its toolchain; points to the later maintenance record."
+    },
+    "docs/cleanroom-spec.md": {
+      "before_sha256": "bb352f09489cd5224a67b8adcd2568fd5e7f261f1b209f4bf523bb12343ad63b",
+      "after_sha256": "d29574a7a9a790c316b5554d75d86b649e337e357bc0a86dae3a717239bc4dfd",
+      "reason": "Status line: the specification is implemented by palim_xt_fixed_disk."
+    },
+    "docs/interface.md": {
+      "before_sha256": "0e8de71c0fc36cbd02d35b97f0a70d549441a26f22e699ca7a34b29444b26690",
+      "after_sha256": "fad3ec09e749564583e638c89d8eac136e7a3bd530f9aa531fea456a489f912c",
+      "reason": "Scope note for the two modules; E4h is the controller diagnostic and E3h is not implemented; stale review wording removed."
+    },
+    "rtl/palim_xt_hdc.sv": {
+      "before_sha256": "6938991a467b8202cae307e5626dd45be21502915c0adaae7fca3eb8a86173a9",
+      "after_sha256": "49d212aa9ccde8b40a854feea9a3f308a1ce79cab750ada25187d3d387898061",
+      "reason": "Header describes the adapter and carries the adaptation copyright; the seek_event block moves after the declarations it reads (no use before declaration). Upstream attribution and logic unchanged."
+    },
+    "tools/check_release.py": {
+      "before_sha256": "4ca0d9129c2b53f4cc9c546c6ebce4f5860819ee0c38746a5c4930ebb9de0bdb",
+      "after_sha256": "53d9cdae3a63f22b4cbec17e032d172dca6eb36c542105161d962e588b85e147",
+      "reason": "Copyright line."
+    },
+    "tools/rename_record.py": {
+      "before_sha256": "81d9b400218d42814826544c80a4456002ac60b0d871c94d829472195352e97c",
+      "after_sha256": "1e992c3af9ceff81ba6087e8e8e738f43a7b1538225509c42281b58c8f61dee0",
+      "reason": "Follows later maintenance manifests after the rename."
+    }
+  },
+  "removed": {}
+}

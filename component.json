@@ -1,0 +1,133 @@
+{
+  "schema": "palimbit-fpga-component-v1",
+  "name": "palimXT-HDC",
+  "license": "GPL-3.0-or-later",
+  "rtl": {
+    "native": [
+      "rtl/palim_xt_fixed_disk.sv"
+    ],
+    "all": [
+      "rtl/palim_xt_fixed_disk.sv"
+    ]
+  },
+  "tests": {
+    "instant": {
+      "simulator": "iverilog",
+      "bench": "sim/fixed_disk_tb.sv",
+      "defines": []
+    },
+    "period": {
+      "simulator": "iverilog",
+      "bench": "sim/fixed_disk_tb.sv",
+      "defines": ["PERIOD"]
+    },
+    "cd-inverted": {
+      "simulator": "iverilog",
+      "bench": "sim/fixed_disk_tb.sv",
+      "defines": ["CD1"]
+    },
+    "period-fast": {
+      "simulator": "iverilog",
+      "bench": "sim/fixed_disk_tb.sv",
+      "defines": ["PERIOD", "FAST"]
+    }
+  },
+  "negative_controls": {
+    "req-quiet": {
+      "suite": "instant",
+      "path": "rtl/palim_xt_fixed_disk.sv",
+      "old": "quiet<=REQ_QUIET_CLOCKS[QW-1:0];",
+      "new": "quiet<=0;"
+    },
+    "irq-mask": {
+      "suite": "instant",
+      "path": "rtl/palim_xt_fixed_disk.sv",
+      "old": "assign irq5=mask[1] &&",
+      "new": "assign irq5=1'b1 &&"
+    },
+    "drq-mask": {
+      "suite": "instant",
+      "path": "rtl/palim_xt_fixed_disk.sv",
+      "old": "assign drq3=mask[0] &&",
+      "new": "assign drq3=1'b1 &&"
+    },
+    "head-roll": {
+      "suite": "instant",
+      "path": "rtl/palim_xt_fixed_disk.sv",
+      "old": "if(roll_head)head<=roll_cylinder ? 5'd0:head_plus;",
+      "new": "if(roll_head)head<=head_plus;"
+    },
+    "cylinder-roll": {
+      "suite": "instant",
+      "path": "rtl/palim_xt_fixed_disk.sv",
+      "old": "if(roll_cylinder)cylinder<=cylinder_plus[9:0];",
+      "new": "if(roll_cylinder)cylinder<=cylinder;"
+    },
+    "stale-response": {
+      "suite": "instant",
+      "path": "rtl/palim_xt_fixed_disk.sv",
+      "old": "wire media_reply=media_rsp_valid && media_wait && !media_stale;",
+      "new": "wire media_reply=media_rsp_valid && media_wait;"
+    },
+    "time-out-stale": {
+      "suite": "instant",
+      "path": "rtl/palim_xt_fixed_disk.sv",
+      "old": "if(media_open)media_stale<=1;media_timer<=0;",
+      "new": "media_wait<=0;media_stale<=0;media_timer<=0;"
+    },
+    "sense-once": {
+      "suite": "instant",
+      "path": "rtl/palim_xt_fixed_disk.sv",
+      "old": "if(op_sense)begin sense_code<=0;sense_valid<=0;end",
+      "new": "if(op_sense)begin end"
+    },
+    "long-check-bytes": {
+      "suite": "instant",
+      "path": "rtl/palim_xt_fixed_disk.sv",
+      "old": "we<=1;wa<=ptr;wd<=ecc[ptr[1:0]*8+:8];",
+      "new": "we<=1;wa<=ptr;wd<=8'h00;"
+    },
+    "buffer-write-address": {
+      "suite": "instant",
+      "path": "rtl/palim_xt_fixed_disk.sv",
+      "old": "if(we)buffer[wa]<=wd;",
+      "new": "if(we)buffer[ptr]<=wd;"
+    },
+    "missing-drive": {
+      "suite": "instant",
+      "path": "rtl/palim_xt_fixed_disk.sv",
+      "old": "wire drive_ready=!drive && media_present;",
+      "new": "wire drive_ready=!drive;"
+    },
+    "illegal-address": {
+      "suite": "instant",
+      "path": "rtl/palim_xt_fixed_disk.sv",
+      "old": "wire address_illegal=cylinder_illegal || sector>=6'd17;",
+      "new": "wire address_illegal=cylinder_illegal;"
+    },
+    "write-protect": {
+      "suite": "instant",
+      "path": "rtl/palim_xt_fixed_disk.sv",
+      "old": "else if((op_writes || op_format) && write_protected)",
+      "new": "else if(1'b0)"
+    },
+    "seek-settle": {
+      "suite": "period",
+      "path": "rtl/palim_xt_fixed_disk.sv",
+      "old": "else if(settle_pending)begin settle_pending<=0;delay<=SETTLE_CLKS[DW-1:0];end",
+      "new": "else if(settle_pending)begin settle_pending<=0;end"
+    },
+    "interleave-slot": {
+      "suite": "period",
+      "path": "rtl/palim_xt_fixed_disk.sv",
+      "old": "slot_target<=slot_sum>=6'd17 ? slot_sum[4:0]-5'd17:slot_sum[4:0];",
+      "new": "slot_target<=5'd0;"
+    },
+    "fast-ignored": {
+      "suite": "period",
+      "path": "rtl/palim_xt_fixed_disk.sv",
+      "old": "wire period=PERIOD && !fast;",
+      "new": "wire period=PERIOD;"
+    }
+  }
+}

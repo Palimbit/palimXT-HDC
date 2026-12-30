@@ -1,0 +1,114 @@
+{
+  "schema": "palimbit-identifier-rename-v1",
+  "date": "2026-11-19",
+  "component": "palimXT-HDC",
+  "previous_component_name": "palimXEBEC-XT",
+  "baseline_revision": "d402b57b9f36a468af14cdbeaffadd690e6f83ff",
+  "reason": "Owner decision: no third-party brand names in module, file or repository names. Clean cut, no compatibility alias.",
+  "substitutions": [
+    [
+      "xebec_xt",
+      "palim_xt_hdc"
+    ],
+    [
+      "xebec_test",
+      "xt_hdc_test"
+    ]
+  ],
+  "license_change": {
+    "unchanged": "rtl/palim_xt_hdc.sv and sim/xt_hdc_test.cpp are derived from 86Box (GPL-2.0-or-later) and keep that header and COPYING.",
+    "owner_files": "The Python tools go from a placeholder MIT header, not chosen by the owner and never distributed, to GPL-3.0-or-later.",
+    "package": "Distributed as GPL-3.0-or-later; LICENSE is that text. The GPL-2.0-or-later files are used under the later-version option.",
+    "copyright_notice": "Copyright (c) 2026 rtzor (Palimbit) for the owner's work; Fred N. van Kempen and Sarah Walker remain credited for the 86Box reference."
+  },
+  "added": {
+    "LICENSE": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903",
+    "NOTICE.md": "08fe0d697c9793bbae75fa4788e3546254ae025a1492f521c160353b0cb0c1dc",
+    "tools/rename_record.py": "81d9b400218d42814826544c80a4456002ac60b0d871c94d829472195352e97c"
+  },
+  "removed": {
+    "LICENSES/MIT.txt": {
+      "sha256": "927ff83da6b35e6bc15d1e5eb4d1a76c5707d90b6fe1d631a90414424828e8a3",
+      "reason": "Placeholder license text of the launcher; never the owner's chosen license."
+    }
+  },
+  "historical_records_sha256": {
+    "COPYING": "91df39d1816bfb17a4dda2d3d2c83b1f6f2d38d53e53e41e8f97ad5ac46a0cad",
+    "HISTORY.json": "4f1b871e02ffdaacea6d9124277bfa512363ad5ceb7bcca33199dc7a85a4dfd0",
+    "ORIGIN.json": "8ce4b5d954905b70e07fdc2dc1e44635a3d4039f20f4119248a3ca6b76d015bd",
+    "docs/release-review.md": "9838558856c5d11c1baaa61e72d5bdce7b5b85ac23e30f16a023e268e914e391",
+    "docs/upstream-provenance.md": "7be031fa5dce35464d3622a5263b481fb8cfbeaee9dbfecadfcc9b3dc54b35ca",
+    "evidence/extraction-tests-20261027.json": "c58212d3e6f6ec02917cd9f14edec8376b8a0b398a9745b6394f04998173dcb4",
+    "evidence/pc1512-seek-events-20261111.json": "7f1d59f2b7c41644e579ebdafbcdd07d8d2a02905f98a9a1ce346765050e77a5",
+    "evidence/review-20261112/summary.json": "0fbeeee8922d4e0e59cee96881bf4692b03a9349ececb347d2e33620bd5dd3f6",
+    "verification/maintenance-20261112.json": "2b1a7a2032f647f8b0706c133b76c6a8c14c3d7cb9ac4e7fcf221bc8f3be467a"
+  },
+  "files": {
+    ".gitignore": {
+      "previous_path": ".gitignore",
+      "before_sha256": "e02c7191da74611955e9d5de797fc894a070f3e06f865829d6eb20c6ff7ffcdc",
+      "after_sha256": "2cdca4e2e4091da8e7b08765854c906c04a96bccb6f25d319d9328f97498842c",
+      "kind": "edited",
+      "reason": "Ignores the local .dide editor directory."
+    },
+    "README.md": {
+      "previous_path": "README.md",
+      "before_sha256": "91da2b45ffd6432099f2ff3e97f4ed5183b4a3f303f9fcd0de7c81a7c3a6ab86",
+      "after_sha256": "6b8ea0fa0e1d78f6b0502f123231fca54aabcd1ec9e3e2522fb3e7343fb06bab",
+      "kind": "edited",
+      "reason": "Rewritten in plain language with the new names, license and experimental notes."
+    },
+    "component.json": {
+      "previous_path": "component.json",
+      "before_sha256": "a15fbe1ab4b3be97a67528b5d643177738ababb30a9296cf19d9a1b43bf45d45",
+      "after_sha256": "34174d193410fe8223ec661ea14a4eabb1b1b4ebba8f8fe1ffbb1c8c272eca92",
+      "kind": "edited",
+      "reason": "New project and module names, file paths and license statement."
+    },
+    "docs/interface.md": {
+      "previous_path": "docs/interface.md",
+      "before_sha256": "39849ca54149e0c8217331f445f15f591f4933ccf4fec6c7bbff7e711eb44fbc",
+      "after_sha256": "0e8de71c0fc36cbd02d35b97f0a70d549441a26f22e699ca7a34b29444b26690",
+      "kind": "edited",
+      "reason": "New module and test file names."
+    },
+    "rtl/all.f": {
+      "previous_path": "rtl/all.f",
+      "before_sha256": "ba9ef319aeb201bdbc3e2fc10ea9ffd7499261970810dd3ce263b8de7e9b7a71",
+      "after_sha256": "b8f8724f59474d27bb8b7d900c0ed44944cd6702a096203e762b3a34cd7fee1b",
+      "kind": "identifier-substitution"
+    },
+    "rtl/native.f": {
+      "previous_path": "rtl/native.f",
+      "before_sha256": "ba9ef319aeb201bdbc3e2fc10ea9ffd7499261970810dd3ce263b8de7e9b7a71",
+      "after_sha256": "b8f8724f59474d27bb8b7d900c0ed44944cd6702a096203e762b3a34cd7fee1b",
+      "kind": "identifier-substitution"
+    },
+    "rtl/palim_xt_hdc.sv": {
+      "previous_path": "rtl/xebec_xt.sv",
+      "before_sha256": "1c0f7f79303caf3ea0d775ec767dbb5a6c490e5b261c6a7a2ff821afef401bd1",
+      "after_sha256": "6938991a467b8202cae307e5626dd45be21502915c0adaae7fca3eb8a86173a9",
+      "kind": "identifier-substitution"
+    },
+    "sim/xt_hdc_test.cpp": {
+      "previous_path": "sim/xebec_test.cpp",
+      "before_sha256": "8ca413b7c851e2b95f7c9ddb46fb9479ca735d431d02b02020a47bf46b558151",
+      "after_sha256": "43bf04c5955cd1f4b64a0f6abc7f52683b83e9eea61f2361ede116088632cb66",
+      "kind": "identifier-substitution"
+    },
+    "tools/check_release.py": {
+      "previous_path": "tools/check_release.py",
+      "before_sha256": "cb696e91d0af120a8a74a478a7c3cf0e62a62565bd30fffc0f7da2a5c77dafff",
+      "after_sha256": "4ca0d9129c2b53f4cc9c546c6ebce4f5860819ee0c38746a5c4930ebb9de0bdb",
+      "kind": "edited",
+      "reason": "Follows the rename record; GPL-3.0-or-later."
+    },
+    "tools/run_tests.py": {
+      "previous_path": "tools/run_tests.py",
+      "before_sha256": "d74634fb61330d86ef28ac71f482a70610bacba0e9a5fe612cb0873fa6b99e16",
+      "after_sha256": "f4841c5041e638bf173dfab148e3bd0b0e3811a9f5cb70d0a7961f25f4939c9c",
+      "kind": "edited",
+      "reason": "Owner-authored launcher: placeholder MIT header replaced by GPL-3.0-or-later, copyright rtzor (Palimbit)."
+    }
+  }
+}

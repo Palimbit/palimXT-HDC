@@ -1,0 +1,93 @@
+{
+  "schema": "palimbit-extraction-validation-v1",
+  "date": "2026-10-27",
+  "physical_hardware_validated": false,
+  "ROMs_used": false,
+  "summaries": [
+    {
+      "schema": "palimbit-component-tests-v1",
+      "component": "palimXEBEC-XT",
+      "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702",
+      "passed": true,
+      "physical_hardware_validated": false,
+      "firmware_used": false,
+      "tests": [
+        {
+          "suite": "controller",
+          "parameters": {},
+          "negative": null,
+          "passed": true,
+          "observation": {
+            "passed": true,
+            "cases": 168,
+            "checks": 2789788,
+            "geometry_profiles": 2,
+            "backend_latencies": [
+              1,
+              47
+            ]
+          },
+          "source_sha256": {
+            "rtl/xebec_xt.sv": "044380caa4cace5f3eb63c82115dcf613709a51d251491f8aba50a73558abdcb",
+            "sim/xebec_test.cpp": "ee592bdcc3cf2def4a11f5fdcb41355b223d97ffc4ef04976dc22f76affb9870",
+            "component.json": "c369762803928fa35a445b5646ee8c3d1dc8d4407ddb03cca23bd5688d3a98fc",
+            "ORIGIN.json": "f2893a9c4ef2e5035d37f578b830f53c2f3c3258f79f8dfe7e27040f82178cd3",
+            "tools/run_tests.py": "26b746cc2a06019fae62e77e59b9512240247daf5e509c17cbf7c99961fc03e7"
+          },
+          "result_sha256": "33d56942ade36bdc562367f076fb8c9ec29227e7003b4d4c912d86062e853fe2"
+        }
+      ]
+    },
+    {
+      "schema": "palimbit-component-tests-v1",
+      "component": "palimXEBEC-XT",
+      "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702",
+      "passed": true,
+      "physical_hardware_validated": false,
+      "firmware_used": false,
+      "tests": [
+        {
+          "suite": "controller",
+          "parameters": {},
+          "negative": "DMA-data",
+          "passed": true,
+          "observation": null,
+          "source_sha256": {
+            "rtl/xebec_xt.sv": "044380caa4cace5f3eb63c82115dcf613709a51d251491f8aba50a73558abdcb",
+            "sim/xebec_test.cpp": "ee592bdcc3cf2def4a11f5fdcb41355b223d97ffc4ef04976dc22f76affb9870",
+            "component.json": "c369762803928fa35a445b5646ee8c3d1dc8d4407ddb03cca23bd5688d3a98fc",
+            "ORIGIN.json": "f2893a9c4ef2e5035d37f578b830f53c2f3c3258f79f8dfe7e27040f82178cd3",
+            "tools/run_tests.py": "26b746cc2a06019fae62e77e59b9512240247daf5e509c17cbf7c99961fc03e7"
+          },
+          "result_sha256": "61d13c478287cb831b8721e52220caad7c75de4a9ec52f8058d985ecdf86e46c"
+        }
+      ]
+    },
+    {
+      "schema": "palimbit-component-tests-v1",
+      "component": "palimXEBEC-XT",
+      "verilator_version": "Verilator 5.050 2026-07-01 rev vUNKNOWN-built20260702",
+      "passed": true,
+      "physical_hardware_validated": false,
+      "firmware_used": false,
+      "tests": [
+        {
+          "suite": "controller",
+          "parameters": {},
+          "negative": "IRQ-mask",
+          "passed": true,
+          "observation": null,
+          "source_sha256": {
+            "rtl/xebec_xt.sv": "044380caa4cace5f3eb63c82115dcf613709a51d251491f8aba50a73558abdcb",
+            "sim/xebec_test.cpp": "ee592bdcc3cf2def4a11f5fdcb41355b223d97ffc4ef04976dc22f76affb9870",
+            "component.json": "c369762803928fa35a445b5646ee8c3d1dc8d4407ddb03cca23bd5688d3a98fc",
+            "ORIGIN.json": "f2893a9c4ef2e5035d37f578b830f53c2f3c3258f79f8dfe7e27040f82178cd3",
+            "tools/run_tests.py": "26b746cc2a06019fae62e77e59b9512240247daf5e509c17cbf7c99961fc03e7"
+          },
+          "result_sha256": "91e7b50e8f3c6bb8e47aa13c98f907ae6b8f6e4998dbbd3ffc499ff1f0fe9776"
+        }
+      ]
+    }
+  ],
+  "preparation_failures": "Two retained Windows launcher attempts failed compilation before tests: PATH lacked MSYS sh, then VERILATOR_ROOT backslashes were interpreted by sh. Launcher fixed; complete positive/negative suites below run from fresh snapshots. Earlier logs remain private, not hidden as passing tests."
+}
